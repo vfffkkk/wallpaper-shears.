@@ -42,7 +42,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build with Gradle
-        run: ./gradlew build --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
+        run: ./gradlew build --no-daemon --max-workers=1 --no-configuration-cache -Dorg.gradle.java.home="$JAVA_HOME"
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
